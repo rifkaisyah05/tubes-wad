@@ -1,0 +1,42 @@
+# Deploy Laravel di Render (gratis) — Netlify tidak mendukung PHP/Laravel.
+# Cara pakai: push repo ke GitHub → https://dashboard.render.com → New → Blueprint → pilih repo ini.
+
+databases:
+  - name: tubes-wad-db
+    plan: free
+    databaseName: tubes_wad
+    user: tubes_wad
+
+services:
+  - type: web
+    name: tubes-wad
+    runtime: docker
+    plan: free
+    healthCheckPath: /login
+    envVars:
+      - key: APP_NAME
+        value: Task Reminder
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_URL
+        sync: false
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: error
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: tubes-wad-db
+          property: connectionString
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
